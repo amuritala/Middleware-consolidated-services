@@ -42,6 +42,9 @@ public class WebConfig {
     @Value("${bst.service.url}")
     private String bstServiceUrl;
 
+    @Value("${manual-account-status.service.url}")
+    private String manualAccountStatusServiceUrl;
+
     @Value("${image.service.url}")
     private String imageServiceUrl;
 
@@ -160,6 +163,15 @@ public class WebConfig {
                                 .maxInMemorySize(maxBufferSize * 1024))
                         .build())
                 .defaultHeader("Accept", mediaType)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
+    @Bean
+    WebClient manualAccountStatusServiceWebClient(WebClient.Builder webClientBuilder) {
+        return configuredBuilder(webClientBuilder, "ManualAccountStatusService")
+                .baseUrl(manualAccountStatusServiceUrl)
+                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
     }

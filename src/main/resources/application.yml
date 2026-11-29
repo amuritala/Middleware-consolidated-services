@@ -69,6 +69,10 @@ bst:
   service:
     url: ${BST_SERVICE_URL:http://localhost:9087/}
 
+manual-account-status:
+  service:
+    url: ${MANUAL_ACCOUNT_STATUS_SERVICE_URL:http://localhost:9091/}
+
 image:
   service:
     url: ${IMAGE_SERVICE_URL:http://localhost:9088/}
