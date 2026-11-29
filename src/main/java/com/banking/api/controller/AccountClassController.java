@@ -53,6 +53,9 @@ public class AccountClassController {
         return ResponseEntity.ok(accountClassService.updatenin(request));
     }
 
-
-
+    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_UPDATE_PHONE_NUMBER')")
+    @PostMapping("/updateTelephone")
+    public ResponseEntity<String> updateTelephone(@RequestBody TelephoneUpdateRequest request) {
+        return accountClassService.updateTelephone(request);
+    }
 }

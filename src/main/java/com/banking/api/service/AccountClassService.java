@@ -53,7 +53,26 @@ public class AccountClassService {
         return postU("api/v1/accountclass/updateNin", request, "updating nin");
     }
 
-
+    public ResponseEntity<String> updateTelephone(TelephoneUpdateRequest request) {
+        return webClient.post()
+                .uri("/api/v1/accountclass/updateTelephone")
+                .bodyValue(request)
+                .exchangeToMono(response -> response.bodyToMono(String.class)
+                        .defaultIfEmpty("")
+                        .map(body -> {
+                            HttpHeaders headers = new HttpHeaders();
+                            response.headers().contentType().ifPresent(headers::setContentType);
+                            return new ResponseEntity<>(body, headers, response.statusCode());
+                        }))
+                .timeout(Duration.ofSeconds(60))
+                .onErrorMap(WebClientRequestException.class,
+                        ex -> new ResponseStatusException(HttpStatus.BAD_GATEWAY,
+                                "Account class service is unavailable", ex))
+                .onErrorMap(TimeoutException.class,
+                        ex -> new ResponseStatusException(HttpStatus.GATEWAY_TIMEOUT,
+                                "Account class service timed out", ex))
+                .block();
+    }
 
 
     private <T> List<T> getList(String uri, Class<T> responseType, String operation) {

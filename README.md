@@ -1,6 +1,14 @@
 # service-api
 # Middleware-consolidated-services
 
+## Telephone updates
+
+POST `/api/service/account-class/updateTelephone` accepts
+`{"customer_no":"123","telephone":"5551234"}` and forwards the response
+from OtherServices. It requires `ROLE_CLIENT` and `ROLE_UPDATE_PHONE_NUMBER`.
+Configure the downstream base URL with `ACCOUNT_CLASS_SERVICE_URL`; the default
+is `http://localhost:9089/`.
+
 ## Manual account status changes
 
 The authenticated POST endpoints `/api/service/createStatusChange`,

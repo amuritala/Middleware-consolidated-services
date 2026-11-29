@@ -79,7 +79,7 @@ image:
 
 account-class:
   service:
-    url: ${ACCOUNT_CLASS_SERVICE_URL:http://localhost:9089/
+    url: ${ACCOUNT_CLASS_SERVICE_URL:http://localhost:9089/}
 
 
 logging:
