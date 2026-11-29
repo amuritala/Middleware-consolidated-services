@@ -53,10 +53,7 @@ public class AccountClassService {
         return postU("api/v1/accountclass/updateNin", request, "updating nin");
     }
 
-    public TelePhoneUpdareResponse updatephone(TelePhoneRequest request) {
-        log.info("Updating teiephone for customer number {}", request.getCustomer_no());
-        return postT("api/v1/accountclass/updatetelephone", request, "updating telephone no");
-    }
+
 
 
     private <T> List<T> getList(String uri, Class<T> responseType, String operation) {
@@ -137,35 +134,6 @@ public class AccountClassService {
             throw new IllegalStateException("Unable to deserialize raw response for " + operation, exception);
         }
     }
-
-    private TelePhoneUpdareResponse postT(String uri, Object request, String operation) {
-        return webClient.post()
-                .uri(uri)
-                .bodyValue(request)
-                .retrieve()
-                .bodyToMono(String.class)
-                .doOnNext(rawResponse -> log.info("Raw response for {}: {}", operation, rawResponse))
-                .map(rawResponse -> readResponseT(rawResponse, operation))
-                .doOnError(ex -> log.error("{} failed: {}", operation, ex.getMessage()))
-                .block();
-    }
-
-    private TelePhoneUpdareResponse readResponseT(String rawResponse, String operation) {
-        try {
-            String trimmed = rawResponse.trim();
-            if (!trimmed.isEmpty() && trimmed.charAt(0) != '{'
-                    && trimmed.charAt(0) != '[' && trimmed.charAt(0) != '"') {
-                return new TelePhoneUpdareResponse(rawResponse);
-            }
-            if (trimmed.startsWith("\"")) {
-                return new TelePhoneUpdareResponse(objectMapper.readValue(rawResponse, String.class));
-            }
-            return objectMapper.readValue(rawResponse, TelePhoneUpdareResponse.class);
-        } catch (JsonProcessingException exception) {
-            throw new IllegalStateException("Unable to deserialize raw response for " + operation, exception);
-        }
-    }
-
 
 
 
