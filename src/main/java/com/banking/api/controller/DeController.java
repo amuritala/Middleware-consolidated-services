@@ -20,7 +20,7 @@ public class DeController {
 
     private final DeService deService;
 
-    @PreAuthorize("hasAuthority('ROLE_CREATE_DE_JOURNAL')")
+    @PreAuthorize("hasAuthority('ROLE_CREATE_DE_BULK_JOURNAL')")
     @PostMapping("/multi-de-bulk-journal")
     public ResponseEntity<DeResponse> multiDeJournal(@RequestBody MultiDeJournalRequest request) {
         return ResponseEntity.ok(deService.multiDeJournal(request));

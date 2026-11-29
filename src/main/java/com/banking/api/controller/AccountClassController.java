@@ -38,7 +38,7 @@ public class AccountClassController {
         return ResponseEntity.ok(accountClassService.getAllAccountClasses());
     }
 
-    //@PreAuthorize("hasAuthority('ROLE_VIEW_CUSTOMER_NIN')")
+    @PreAuthorize("hasAuthority('ROLE_VIEW_CUSTOMER_NIN')")
     @Operation(summary = "Look up a NIN",
             description = "Returns all matching customers as an array; an empty array means no matches.")
     @PostMapping("/nin")
@@ -47,9 +47,16 @@ public class AccountClassController {
     }
 
 
-    //@PreAuthorize("hasAuthority('ROLE_UPDATE_NIN')")
+    @PreAuthorize("hasAuthority('ROLE_UPDATE_NIN')")
     @PostMapping("/updateNin")
     public ResponseEntity<NinUpdateResponse> ninDetails(@RequestBody UpdateNinRequest request) {
         return ResponseEntity.ok(accountClassService.updatenin(request));
     }
+
+    //@PreAuthorize("hasAuthority('ROLE_UPDATE_PHONE_NUMBER')")
+    @PostMapping("/update_phone_number")
+    public ResponseEntity<TelePhoneUpdareResponse> phoneupdate(@RequestBody TelePhoneRequest request) {
+        return ResponseEntity.ok(accountClassService.updatephone(request));
+    }
+
 }

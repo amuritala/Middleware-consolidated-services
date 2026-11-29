@@ -1,12 +1,6 @@
 package com.banking.api.controller;
 
-import com.banking.api.dto.AmtBlockNoRequest;
-import com.banking.api.dto.AmountBlockRequest;
-import com.banking.api.dto.CreateCorporateRequest;
-import com.banking.api.dto.CustomerAccountDetailsRequest;
-import com.banking.api.dto.CustomerCreateRequest;
-import com.banking.api.dto.CustomerNumberRequest;
-import com.banking.api.dto.CustomerResponse;
+import com.banking.api.dto.*;
 import com.banking.api.service.CustomerService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
@@ -67,4 +61,28 @@ public class CustomerController {
     public ResponseEntity<CustomerResponse> accountDetails(@RequestBody CustomerAccountDetailsRequest request) {
         return ResponseEntity.ok(customerService.accountDetails(request));
     }
+
+    @PreAuthorize("hasAuthority('ROLE_CLOSE_AMOUNT_BLOCK')")
+    @PostMapping("/close-amount-block")
+    public ResponseEntity<CustomerResponse> closeAmountBlock(@RequestBody CloseAmtBlockRequest request) {
+        return ResponseEntity.ok(customerService.closeAmountBlock(request));
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_DELETE_AMOUNT_BLOCK')")
+    @PostMapping("/delete-amount-block")
+    public ResponseEntity<CustomerResponse> deleteAmountBlock(@RequestBody DeleteAmtBlockRequest request) {
+        return ResponseEntity.ok(customerService.deleteAmountBlock(request));
+    }
+
+
+    @PreAuthorize("hasAuthority('ROLE_AUTHORIZE_AMOUNT_BLOCK')")
+    @PostMapping("/authorizse-amount-block")
+    public ResponseEntity<CustomerResponse> authorizeAmountBlock(@RequestBody AuthoriseAmtblkRequest request) {
+        return ResponseEntity.ok(customerService.authoriseAmountBlock(request));
+    }
+
+
+
+
+
 }

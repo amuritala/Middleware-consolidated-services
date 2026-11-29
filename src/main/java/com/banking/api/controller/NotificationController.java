@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class NotificationController {
     private final NotificationService notificationService;
 
-    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_SEND_EMAIL')")
+   @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_SEND_EMAIL')")
     @PostMapping("/email")
     public ResponseEntity<String> sendEmail(@RequestBody EmailRequest request) {
         return notificationService.sendEmail(request);
@@ -32,7 +32,7 @@ public class NotificationController {
         return notificationService.sendSms(request);
     }
 
-    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_SEND_SMS')")
+   @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_SEND_BULK_SMS')")
     @PostMapping("/sms/bulk")
     public ResponseEntity<String> sendBulkSms(@RequestBody SmsBulkRequest request) {
         return notificationService.sendBulkSms(request);

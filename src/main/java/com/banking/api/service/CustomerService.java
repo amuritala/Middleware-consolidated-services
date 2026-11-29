@@ -1,12 +1,6 @@
 package com.banking.api.service;
 
-import com.banking.api.dto.CustomerCreateRequest;
-import com.banking.api.dto.AmtBlockNoRequest;
-import com.banking.api.dto.AmountBlockRequest;
-import com.banking.api.dto.CreateCorporateRequest;
-import com.banking.api.dto.CustomerAccountDetailsRequest;
-import com.banking.api.dto.CustomerResponse;
-import com.banking.api.dto.CustomerNumberRequest;
+import com.banking.api.dto.*;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
@@ -53,6 +47,19 @@ public class CustomerService {
 
     public CustomerResponse accountDetails(CustomerAccountDetailsRequest request) {
         return post("/api/v1/AccDetails", request, "querying customer account details");
+    }
+
+
+    public CustomerResponse closeAmountBlock(CloseAmtBlockRequest request) {
+        return post("/api/v1/closeAmtBlock", request, "closing an amount block");
+    }
+
+    public CustomerResponse deleteAmountBlock(DeleteAmtBlockRequest request) {
+        return post("/api/v1/DeleteAmtBlock", request, "deleting an amount block");
+    }
+
+    public CustomerResponse authoriseAmountBlock(AuthoriseAmtblkRequest request) {
+        return post("/api/v1/AuthoriseAmtBlock", request, "authorizing an amount block");
     }
 
     private CustomerResponse post(String uri, Object request, String operation) {

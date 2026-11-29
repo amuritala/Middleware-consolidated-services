@@ -2,6 +2,9 @@ notification:
   service:
     url: ${NOTIFICATION_SERVICE_URL:http://localhost:9088}
 
+instantpayment:
+  service:
+    url: ${INSTANTPAYMENT_SERVICE_URL:http://localhost:9090}
 server:
   port: 8082
 
@@ -72,7 +75,8 @@ image:
 
 account-class:
   service:
-    url: ${ACCOUNT_CLASS_SERVICE_URL:http://localhost:9089/}
+    url: ${ACCOUNT_CLASS_SERVICE_URL:http://localhost:9089/
+
 
 logging:
   level:

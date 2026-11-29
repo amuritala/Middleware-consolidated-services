@@ -62,20 +62,20 @@ public class AccountController {
         return ResponseEntity.ok(accountService.statement(request));
     }
 
-   // @PreAuthorize("hasAuthority('ROLE_CREATE_STOPPAYMENT')")
+    @PreAuthorize("hasAuthority('ROLE_CREATE_STOPPAYMENT')")
     @PostMapping("/stoppayment")
     public ResponseEntity<CreateStopPaymentResponse> stoppayment(@RequestBody StopPaymentRequest request) {
         return ResponseEntity.ok(accountService.stoppayment(request));
     }
 
 
-     //@PreAuthorize("hasAuthority('ROLE_ACCOUNT_TRANSFER')")
+     @PreAuthorize("hasAuthority('ROLE_ACCOUNT_CLASS_TRANSFER')")
     @PostMapping("/accountclasstransfer")
     public ResponseEntity<AccountClassTransferResponse> accountclasstransfer(@RequestBody AccountClassTransferRequest request) {
         return ResponseEntity.ok(accountService.accountclasstransfer(request));
     }
 
-    //@PreAuthorize("hasAuthority('ROLE_CREATE_TDACCOUNT')")
+    @PreAuthorize("hasAuthority('ROLE_CREATE_TDACCOUNT')")
     @PostMapping("/createtdaccount")
     public ResponseEntity<CreateTdAccountResponse> createtdaccount(@RequestBody TdAccountRequest request) {
         return ResponseEntity.ok(accountService.createtdaccount(request));

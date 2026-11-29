@@ -54,6 +54,10 @@ public class WebConfig {
     @Value("${notification.service.url}")
     private String notificationServiceUrl;
 
+    @Value("${instantpayment.service.url}")
+    private String instantpaymentServiceUrl;
+
+
     @Value("${customer.service.max-buffer-size}")
     private Integer maxBufferSize;
 
@@ -212,6 +216,15 @@ public class WebConfig {
                 .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
                 .build();
     }
+
+    @Bean
+    WebClient instantantPaymentServiceClient(WebClient.Builder webClientBuilder) {
+        return configuredBuilder(webClientBuilder, "Email SMS Service")
+                .baseUrl(instantpaymentServiceUrl)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
 
     private WebClient.Builder configuredBuilder(WebClient.Builder builder, String serviceName) {
         return builder.clone().filter(downstreamAuditFilter(serviceName));
