@@ -17,20 +17,22 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/service")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "keycloak")
-@PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_CHANGE_ACCOUNT_STATUS')")
 public class ManualAccountStatusController {
     private final ManualAccountStatusService service;
 
+    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_CREATE_ACCOUNT_STATUS')")
     @PostMapping(value = "/createStatusChange", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> create(@RequestBody ManualStatusChangeRequest request) {
         return ResponseEntity.ok(service.create(request));
     }
 
+    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_QUERY_ACCOUNT_STATUS')")
     @PostMapping(value = "/queryStatusChange", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> query(@RequestBody QueryManualStatusChangeRequest request) {
         return ResponseEntity.ok(service.query(request));
     }
 
+    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_MODIFY_ACCOUNT_STATUS')")
     @PostMapping(value = "/modifyStatusChange", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> modify(@RequestBody ManualStatusChangeRequest request) {
         return ResponseEntity.ok(service.modify(request));
