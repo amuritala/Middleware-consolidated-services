@@ -1,6 +1,15 @@
 # service-api
 # Middleware-consolidated-services
 
+## Browser access
+
+Set `APP_CORS_ALLOWED_ORIGINS` to a comma-separated list of trusted browser
+origins (including scheme and port where applicable), for example
+`https://sandbox.skybanksl.com,http://10.1.12.20`. The default allows only
+`http://localhost:5173` and `http://localhost:3000`. Deployments behind a
+reverse proxy should include their public UI origin, even when the browser
+uses the same host for the UI and API.
+
 ## Telephone updates
 
 POST `/api/service/account-class/updateTelephone` accepts
