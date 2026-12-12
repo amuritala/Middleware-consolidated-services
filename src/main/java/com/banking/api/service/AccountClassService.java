@@ -54,8 +54,20 @@ public class AccountClassService {
     }
 
     public ResponseEntity<String> updateTelephone(TelephoneUpdateRequest request) {
+        return forward("/api/v1/accountclass/updateTelephone", request);
+    }
+
+    public ResponseEntity<String> insertMandate(CustomerSignatureRequest request) {
+        return forward("/api/v1/accountclass/InsertMandate", request);
+    }
+
+    public List<Branch> getAllBranches() {
+        return getList("api/v1/accountclass/branches", Branch.class, "branches");
+    }
+
+    private ResponseEntity<String> forward(String uri, Object request) {
         return webClient.post()
-                .uri("/api/v1/accountclass/updateTelephone")
+                .uri(uri)
                 .bodyValue(request)
                 .exchangeToMono(response -> response.bodyToMono(String.class)
                         .defaultIfEmpty("")

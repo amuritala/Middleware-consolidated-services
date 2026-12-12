@@ -18,6 +18,15 @@ from OtherServices. It requires `ROLE_CLIENT` and `ROLE_UPDATE_PHONE_NUMBER`.
 Configure the downstream base URL with `ACCOUNT_CLASS_SERVICE_URL`; the default
 is `http://localhost:9089/`.
 
+POST `/api/service/account-class/InsertMandate` forwards a customer signature
+mandate (`cifId`, `branch`, `cifSigName`, `signatures`, `accounts`) to
+OtherServices `/api/v1/accountclass/InsertMandate`. It requires `ROLE_CLIENT`
+and `ROLE_INSERT_MANDATE`.
+
+GET `/api/service/account-class/branches` returns the active branch list from
+OtherServices `/api/v1/accountclass/branches`. It requires
+`ROLE_VIEW_ACCOUNT_CLASS_DATA`.
+
 ## Manual account status changes
 
 The authenticated POST endpoints `/api/service/createStatusChange`,

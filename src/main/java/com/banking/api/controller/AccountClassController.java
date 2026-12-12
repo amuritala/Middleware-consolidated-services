@@ -58,4 +58,16 @@ public class AccountClassController {
     public ResponseEntity<String> updateTelephone(@RequestBody TelephoneUpdateRequest request) {
         return accountClassService.updateTelephone(request);
     }
+
+    @PreAuthorize("hasAuthority('ROLE_CLIENT') and hasAuthority('ROLE_INSERT_MANDATE')")
+    @PostMapping("/InsertMandate")
+    public ResponseEntity<String> insertMandate(@RequestBody CustomerSignatureRequest request) {
+        return accountClassService.insertMandate(request);
+    }
+
+    @PreAuthorize("hasAuthority('ROLE_VIEW_ACCOUNT_CLASS_DATA')")
+    @GetMapping("/branches")
+    public ResponseEntity<List<Branch>> getAllBranches() {
+        return ResponseEntity.ok(accountClassService.getAllBranches());
+    }
 }
