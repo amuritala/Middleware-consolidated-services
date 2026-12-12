@@ -60,6 +60,14 @@ public class WebConfig {
     @Value("${instantpayment.service.url}")
     private String instantpaymentServiceUrl;
 
+    @Value("${exchange-rate.service.url}")
+    private String exchangeRateServiceUrl;
+
+    @Value("${corporate-deposit.service.url}")
+    private String corporateDepositServiceUrl;
+
+    @Value("${flex-loan.service.url}")
+    private String flexLoanServiceUrl;
 
     @Value("${customer.service.max-buffer-size}")
     private Integer maxBufferSize;
@@ -237,6 +245,32 @@ public class WebConfig {
                 .build();
     }
 
+    @Bean
+    WebClient exchangeRateServiceWebClient(WebClient.Builder webClientBuilder) {
+        return configuredBuilder(webClientBuilder, "ExchangeRateService")
+                .baseUrl(exchangeRateServiceUrl)
+                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
+    @Bean
+    WebClient corporateDepositServiceWebClient(WebClient.Builder webClientBuilder) {
+        return configuredBuilder(webClientBuilder, "CorporateDepositService")
+                .baseUrl(corporateDepositServiceUrl)
+                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
+
+    @Bean
+    WebClient flexLoanServiceWebClient(WebClient.Builder webClientBuilder) {
+        return configuredBuilder(webClientBuilder, "FlexLoanService")
+                .baseUrl(flexLoanServiceUrl)
+                .defaultHeader(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
+                .build();
+    }
 
     private WebClient.Builder configuredBuilder(WebClient.Builder builder, String serviceName) {
         return builder.clone().filter(downstreamAuditFilter(serviceName));

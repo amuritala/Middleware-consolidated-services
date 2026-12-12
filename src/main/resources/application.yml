@@ -85,6 +85,18 @@ account-class:
   service:
     url: ${ACCOUNT_CLASS_SERVICE_URL:http://localhost:9089/}
 
+# Downstream Flexcube adapters (distinct ports; avoid 9091 used by manual-account-status)
+exchange-rate:
+  service:
+    url: ${EXCHANGE_RATE_SERVICE_URL:http://localhost:9093/}
+
+corporate-deposit:
+  service:
+    url: ${CORPORATE_DEPOSIT_SERVICE_URL:http://localhost:9092/}
+
+flex-loan:
+  service:
+    url: ${FLEX_LOAN_SERVICE_URL:http://localhost:9094/}
 
 logging:
   level:
